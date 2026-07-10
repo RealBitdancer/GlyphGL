@@ -1,11 +1,12 @@
 # GlyphGL
 
+> **Maintained fork:** This repository is an actively maintained fork of [DareksCoffee/GlyphGL](https://github.com/DareksCoffee/GlyphGL). The upstream project appears inactive. [PR #11](https://github.com/DareksCoffee/GlyphGL/pull/11) (in-memory font loading via `glyph_renderer_create_from_memory`, bug fixes, and a demo) has not been merged. Use this fork if you want those changes. The default branch here tracks that work.
 
 ![logo](https://i.imgur.com/fKiiOrx.png)
 <div align="center">
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Version](https://img.shields.io/badge/version-1.0.9-blue.svg)](https://github.com/DareksCoffee/GlyphGL/releases)
+[![Version](https://img.shields.io/badge/version-1.0.10-blue.svg)](https://github.com/RealBitdancer/GlyphGL)
 [![Language](https://img.shields.io/badge/Language-C/C++-brightgreen.svg)](https://en.wikipedia.org/wiki/C_(programming_language))
 [![Platform](https://img.shields.io/badge/Platform-Cross--platform-lightgrey.svg)](https://en.wikipedia.org/wiki/Cross_platform)
 [![Build](https://img.shields.io/badge/Build-Header--only-orange.svg)](https://en.wikipedia.org/wiki/Header-only)
@@ -52,7 +53,7 @@ GlyphGL is a lightweight, header-only text rendering library designed for OpenGL
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/DareksCoffee/GlyphGL.git
+git clone https://github.com/RealBitdancer/GlyphGL.git
 ```
 
 2. Include the header in your project:
@@ -140,7 +141,7 @@ The following libraries are used in the provided demos and examples:
 
 ## Contributing
 
-Contributions are welcome! Please feel free to submit issues and pull requests.
+Contributions are welcome on this fork. Please open issues and pull requests here. Upstream at [DareksCoffee/GlyphGL](https://github.com/DareksCoffee/GlyphGL) may not be actively reviewed.
 
 ## License
 

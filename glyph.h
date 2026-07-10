@@ -68,6 +68,11 @@
  * v1.0.9 | 2025-11-14
  * | - Provided detailed comments on every aspect of the GlyphGL.
  * | - Renamed variables for readability and consistancy.
+ * v1.0.10 | 2026-07-09
+ * | - Added 'glyph_renderer_create_from_memory' for in-memory font loading.
+ * | - Fixed vertex buffer allocation size (bytes vs float count).
+ * | - Fixed font data ownership when loading from memory vs file.
+ * | - Added 'hello_world_from_mem' demo.
  * ========================================================
  */
 
