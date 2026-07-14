@@ -184,6 +184,7 @@ typedef struct {
  *
  * Parameters:
  *   font_data: Pointer to in-memory TrueType (.ttf) font data (caller-owned, not freed)
+ *   font_size: Length of font_data in bytes; parser reads are bounds-checked against it
  *   pixel_height: Desired font size in pixels (affects glyph quality and atlas size)
  *   charset: String containing all characters to include in the atlas
  *   char_type: Character encoding (GLYPH_ENCODING_UTF8 or GLYPH_ENCODING_ASCII)
@@ -193,7 +194,7 @@ typedef struct {
  * Returns: Initialized glyph_renderer_t struct, or zero-initialized struct on failure
  *          Check renderer.initialized field to verify success
  */
-static inline glyph_renderer_t glyph_renderer_create_from_memory(const void* font_data, float pixel_height, const char* charset, glyph_encoding_type_t char_type, void* effect, int use_sdf) {
+static inline glyph_renderer_t glyph_renderer_create_from_memory(const void* font_data, int font_size, float pixel_height, const char* charset, glyph_encoding_type_t char_type, void* effect, int use_sdf) {
     /* Set up default effect if none provided (only in full mode) */
 #ifndef GLYPHGL_MINIMAL
     glyph_effect_t default_effect = {(glyph_effect_type_t)GLYPH_EFFECT_NONE, NULL, NULL};
@@ -222,7 +223,7 @@ static inline glyph_renderer_t glyph_renderer_create_from_memory(const void* fon
 #endif
 
     /* Generate glyph atlas from font file - this is the core text processing step */
-    renderer.atlas = glyph_atlas_create(font_data, pixel_height, charset, char_type, use_sdf);
+    renderer.atlas = glyph_atlas_create(font_data, font_size, pixel_height, charset, char_type, use_sdf);
     if (!renderer.atlas.chars || !renderer.atlas.image.data) {
         #ifdef GLYPHGL_DEBUG
         GLYPH_LOG("Failed to create font atlas\n");
@@ -377,7 +378,7 @@ static inline glyph_renderer_t glyph_renderer_create(const char* font_path, floa
         return renderer;
     }
 
-    renderer = glyph_renderer_create_from_memory(font_data, pixel_height, charset, char_type, effect, use_sdf);
+    renderer = glyph_renderer_create_from_memory(font_data, (int)font_size, pixel_height, charset, char_type, effect, use_sdf);
     GLYPH_FREE(font_data);
     return renderer;
 }

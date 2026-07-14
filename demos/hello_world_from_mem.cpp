@@ -2,6 +2,7 @@
 #include <glyph.h>
 
 extern const unsigned char k_font_data[];
+extern const unsigned int k_font_data_size;
 
 int main()
 {
@@ -13,7 +14,7 @@ int main()
     );
     glfwMakeContextCurrent(window);
 
-    glyph_renderer_t renderer = glyph_renderer_create_from_memory(k_font_data, 64.0f, NULL, GLYPH_ENCODING_UTF8, NULL, 0);
+    glyph_renderer_t renderer = glyph_renderer_create_from_memory(k_font_data, (int)k_font_data_size, 64.0f, NULL, GLYPH_ENCODING_UTF8, NULL, 0);
 
     glyph_renderer_set_projection(&renderer, 800, 800);
 
@@ -588,3 +589,5 @@ const unsigned char k_font_data[] = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0xff, 0xff, 0x00, 0x02
 };
+
+const unsigned int k_font_data_size = sizeof(k_font_data);

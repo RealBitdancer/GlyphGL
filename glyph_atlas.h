@@ -191,6 +191,7 @@ static int glyph_atlas__next_pow2(int v) {
  *
  * Parameters:
  *   font_data: Pointer to in-memory .ttf font data (caller-owned)
+ *   font_size: Length of font_data in bytes; parser reads are bounds-checked against it
  *   pixel_height: Font size for rasterization (affects quality/detail)
  *   charset: String containing all characters to include
  *   char_type: GLYPH_ENCODING_UTF8 or GLYPH_ENCODING_ASCII encoding type
@@ -199,7 +200,7 @@ static int glyph_atlas__next_pow2(int v) {
  * Returns: Complete glyph_atlas_t or zero-initialized struct on failure
  */
 
-static inline glyph_atlas_t glyph_atlas_create(const void* font_data, float pixel_height, const char* charset, glyph_encoding_type_t char_type, int use_sdf) {
+static inline glyph_atlas_t glyph_atlas_create(const void* font_data, int font_size, float pixel_height, const char* charset, glyph_encoding_type_t char_type, int use_sdf) {
     /* Initialize atlas structure */
     glyph_atlas_t atlas = {0};
 
@@ -208,7 +209,7 @@ static inline glyph_atlas_t glyph_atlas_create(const void* font_data, float pixe
     float scale; /* Font units to pixel conversion factor */
 
     /* Load TrueType font */
-    if (!glyph_ttf_init(&ttf_font, (const unsigned char*)font_data, 0)) {
+    if (!glyph_ttf_init(&ttf_font, (const unsigned char*)font_data, font_size, 0)) {
         GLYPH_LOG("Failed to load TTF font from memory\n");
         return atlas;
     }
